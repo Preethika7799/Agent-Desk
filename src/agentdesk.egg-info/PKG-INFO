@@ -1,0 +1,85 @@
+Metadata-Version: 2.4
+Name: agentdesk
+Version: 0.1.0
+Summary: Multi-agent business orchestration with LangGraph
+Author: Maruthi
+License: MIT
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: langgraph>=0.2.0
+Requires-Dist: langchain>=0.2.0
+Requires-Dist: langchain-openai>=0.1.0
+Requires-Dist: langchain-anthropic>=0.1.0
+Requires-Dist: langchain-community>=0.2.0
+Requires-Dist: langsmith>=0.1.0
+Requires-Dist: fastapi>=0.110.0
+Requires-Dist: uvicorn[standard]>=0.27.0
+Requires-Dist: websockets>=12.0
+Requires-Dist: redis>=5.0.0
+Requires-Dist: stripe>=8.0.0
+Requires-Dist: tavily-python>=0.3.0
+Requires-Dist: mcp>=1.0.0
+Requires-Dist: pydantic>=2.6.0
+Requires-Dist: pydantic-settings>=2.1.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: structlog>=24.1.0
+Requires-Dist: tenacity>=8.2.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: openai>=1.0.0
+Requires-Dist: anthropic>=0.25.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.1.0; extra == "dev"
+Requires-Dist: ruff>=0.3.0; extra == "dev"
+Requires-Dist: mypy>=1.8.0; extra == "dev"
+Provides-Extra: dashboard
+Requires-Dist: streamlit>=1.31.0; extra == "dashboard"
+Requires-Dist: plotly>=5.18.0; extra == "dashboard"
+Dynamic: license-file
+
+# AgentDesk
+
+Multi-agent system for business operations. Five specialized agents (receptionist, scheduler, billing, research, supervisor) collaborate through a LangGraph state machine to handle multi-step customer requests with tool integrations and human-in-the-loop approval.
+
+Built with LangGraph, MCP, FastAPI, Stripe, and Tavily.
+
+## What it does
+A user request enters via API or CLI. Receptionist classifies intent(s), supervisor builds a plan, specialist agents execute tool-backed tasks, and the workflow pauses for human approval when rules require it.
+
+## Quick start
+```bash
+git clone <repo>
+cd agentdesk
+pip install -e ".[dev,dashboard]"
+docker compose up -d redis
+python scripts/run_demo.py
+```
+
+## Architecture
+See `docs/architecture.md`.
+
+## Results
+- Multi-intent workflows complete with deterministic handoffs.
+- Approval gate pauses and resumes workflow state.
+- Tool calls are tracked per workflow with latency and cost metrics.
+
+## How the agents work
+- Receptionist: intent and entity extraction.
+- Supervisor: step plan, progress checks, completion.
+- Scheduler: appointment operations.
+- Billing: balance and payment link operations.
+- Research: web search and summaries.
+
+## MCP integration
+Three MCP servers expose calendar, payment, and search tools. See `docs/mcp-guide.md`.
+
+## Human-in-the-loop
+Payments above threshold or complaint policies queue approvals in Redis. Approvals API resumes from saved state.
+
+## Known limitations
+- Calendar backend is in-memory, not Google Calendar.
+- Langfuse tracing wrapper is local abstraction by default.
+- Dashboard consumes API output and does not render full graph visualization yet.

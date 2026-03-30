@@ -1,0 +1,29 @@
+profile: default
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_tokens: 1200
+  timeout_seconds: 120
+  base_url: null
+redis:
+  url: redis://localhost:6379/0
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - http://localhost:8501
+    - http://localhost:3000
+  rate_limit_per_minute: 120
+hitl:
+  payment_threshold: 500.0
+  complaint_always_approval: true
+tools:
+  calendar_backend: memory
+  tavily_max_results: 5
+  stripe_currency: usd
+observability:
+  provider: langfuse
+  enabled: false
+  host: http://localhost:3000
+  project_name: agentdesk

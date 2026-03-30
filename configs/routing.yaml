@@ -1,0 +1,15 @@
+intent_categories:
+  - SCHEDULING
+  - BILLING
+  - INQUIRY
+  - COMPLAINT
+  - RESEARCH
+routing:
+  SCHEDULING: scheduler
+  BILLING: billing
+  INQUIRY: research
+  RESEARCH: research
+  COMPLAINT: research
+escalation_rules:
+  complaint_requires_human: true
+  payment_threshold_key: hitl.payment_threshold
